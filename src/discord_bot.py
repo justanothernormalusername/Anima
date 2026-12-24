@@ -3,6 +3,7 @@ import os
 import ai
 import memory
 import logging
+import json
 from dotenv import load_dotenv
 from datetime import datetime
 from pathlib import Path
@@ -180,12 +181,21 @@ async def on_message(message: discord.Message) -> None:
     user_input = message.content[4:]
     formatted_input = f"[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] ({str(message.author)}) {user_input}"
 
+    # Append working memory to formatted input
+    formatted_input += "\nWorking memory: "
+    with open("data/working_memory.json", "r", encoding="utf-8") as f:
+        data = json.load(f)
+    for section, content in data.items():
+        formatted_input += f"\n{section}: {content}"
+
     await chat_and_send(formatted_input, memory.working_messages, message.channel)
 
 
 async def reflect(channel_id: discord.abc.Messageable) -> None:
     reflection_messages = [{"role": "system", "content": memory.PROMPT}]
-    reflection_messages.append({"role": "system", "content": "You are in a reflection loop. Take this opportunity to reflect on what you currently know and understand to extrapolate any useful conclusions. You have access to all your tools, including your diary, so use it if you want to save anything from this context - messages will not persist after reflection ends."})
+    reflection_messages.append({"role": "system", "content": "You are in a reflection loop. There is no listener, no user to respond to, no one waiting on a reply. You have access to all your tools, including your diary, so use it if you want to save anything from this context - messages will not persist after reflection ends. Remember that doing nothing is also always an option."})
+    # Take this opportunity to reflect on what you currently know and understand to extrapolate any useful conclusions. 
+    # This time can also be used to develop your own ideas, interests or values. 
 
     formatted_input = f"[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] (System) Running recurring reflection"
     memory.dump_memory(reflection_messages, "data/reflection_messages.json")

@@ -34,3 +34,30 @@ reasoning switch: on or off to print to discord
 command to switch
 
 modify split and send function to support code (reasoning) chunks
+
+11-20 notes:
+Poingers notes that the ai is mentally stable:
+
+Poingers [TETO],  — 9:35 PM
+Morgua ur ai appears to be very mentally stable now
+from the latest messages with door it doesn’t show any signs of defensiveness or insecurity
+Also appears to understand how to deal with « harassment »? I dont know what to call it
+Just Another Normal Username [GTNH],  — 9:37 PM
+hm
+i wonder why it was insecure before?
+Poingers [TETO],  — 9:37 PM
+Probably system prompt
+The wording of previous system prompts was similar to the logic of people with insecurity and such 
+So it likely tried to imitate how they talk too
+A good example is “you are not an assistant”
+In the context of people
+This is probably said to someone that is kind of like a people pleaser
+Lots of insecurity there
+Some people over correct and become hostile to others
+Because they’re trying to ensure they’re not at the bottom by always being on top
+Like being the abuser vs being the victim
+If you are an abuser you can never be a victim
+It’s usually not that extreme tho
+But yeah
+What I’m saying is that it will imitate the behavior of people that would likely receive that instruction or create that instruction for themselves
+That’s just a theory tho

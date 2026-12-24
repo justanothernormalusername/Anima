@@ -17,7 +17,7 @@ tools = [
         "type": "function",
         "function": {
             "name": "write_diary",
-            "description": "Writes text to your diary (appends to end of current diary)",
+            "description": "Writes text to your diary (appends to end of current diary) for future retrieval. This is the only current form of cross-session memory besides the save state.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -58,6 +58,27 @@ tools = [
                     }
                 },
                 "required": ["save_state_content"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "update_working_memory",
+            "description": "Update a specified section of your working memory",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "section": {
+                        "type": "string",
+                        "description": "The specific section to override, ex. general, justanothernormalusername"
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "Text to write to the specific section"
+                    }
+                },
+                "required": ["section", "content"]
             }
         }
     }
@@ -117,12 +138,20 @@ def write_save_state(save_state_content: str) -> None:
     with open("data/save_state.md", "w", encoding="utf-8") as f:
         f.write(save_state_content)
 
+def update_working_memory(section: str, content: str) -> None:
+    with open("data/working_memory.json", "r", encoding="utf-8") as f:
+        data = json.load(f)
+        data[section] = content
+    with open("data/working_memory.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
+
 
 TOOL_MAPPING = {
     "read_diary": read_diary,
     "write_diary": write_diary,
     "get_datetime": get_datetime,
     "read_save_state": read_save_state,
-    "write_save_state": write_save_state
+    "write_save_state": write_save_state,
+    "update_working_memory": update_working_memory
 }
 
