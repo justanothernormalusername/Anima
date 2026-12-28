@@ -65,7 +65,7 @@ tools = [
         "type": "function",
         "function": {
             "name": "update_working_memory",
-            "description": "Update a specified section of your working memory",
+            "description": "Update a specified section of your working memory and return the text that was just overwritten",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -138,12 +138,14 @@ def write_save_state(save_state_content: str) -> None:
     with open("data/save_state.md", "w", encoding="utf-8") as f:
         f.write(save_state_content)
 
-def update_working_memory(section: str, content: str) -> None:
+def update_working_memory(section: str, content: str) -> str:
     with open("data/working_memory.json", "r", encoding="utf-8") as f:
         data = json.load(f)
+        overwritten_content = data[section]
         data[section] = content
     with open("data/working_memory.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
+    return overwritten_content
 
 
 TOOL_MAPPING = {

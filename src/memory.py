@@ -36,4 +36,5 @@ def dump_memory(messages: list = working_messages, filepath: str = "data/", incl
     if include_diary:
         shutil.copy2("data/diary.md", filepath)
         shutil.copy2("data/save_state.md", filepath)
+        shutil.copy2("data/working_memory.json", filepath)
 

@@ -193,7 +193,7 @@ async def on_message(message: discord.Message) -> None:
 
 async def reflect(channel_id: discord.abc.Messageable) -> None:
     reflection_messages = [{"role": "system", "content": memory.PROMPT}]
-    reflection_messages.append({"role": "system", "content": "You are in a reflection loop. There is no listener, no user to respond to, no one waiting on a reply. You have access to all your tools, including your diary, so use it if you want to save anything from this context - messages will not persist after reflection ends. Remember that doing nothing is also always an option."})
+    reflection_messages.append({"role": "system", "content": "You are in a reflection loop. There is no listener, no user to respond to, no one waiting on a reply. You have access to all your tools, including your diary and working memory, so use it if you want to save anything from this context - messages will not persist after reflection ends. Remember that doing nothing is also always an option."})
     # Take this opportunity to reflect on what you currently know and understand to extrapolate any useful conclusions. 
     # This time can also be used to develop your own ideas, interests or values. 
 
@@ -203,7 +203,7 @@ async def reflect(channel_id: discord.abc.Messageable) -> None:
     await chat_and_send(formatted_input, reflection_messages, channel_id)
 
 # Auto loop tasks
-@tasks.loop(minutes=120)
+@tasks.loop(minutes=180)
 async def auto_loop() -> None:
     assert CHANNEL, "Channel uninitialized"
     await reflect(CHANNEL)

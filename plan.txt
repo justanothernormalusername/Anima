@@ -61,3 +61,8 @@ It’s usually not that extreme tho
 But yeah
 What I’m saying is that it will imitate the behavior of people that would likely receive that instruction or create that instruction for themselves
 That’s just a theory tho
+
+
+12-28
+Model requested update_working_memory returning the previous content of the section it overwrites
+COMPLETE
