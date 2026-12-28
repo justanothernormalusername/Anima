@@ -19,7 +19,7 @@ MODEL = "anthropic/claude-sonnet-5.5"
 MODEL = "openai/gpt-6-luna"
 MODEL = "minimax/minimax-m2-her"
 
-MODEL = "deepseek/deepseek-v4.1-flash-1017:nitro"
+MODEL = "deepseek/deepseek-v4.1-flash-1017"
 
 MAX_CALLS_IN_TOOL_SEQUENCE = 20
 
@@ -31,7 +31,14 @@ def make_request(messages: list) -> requests.models.Response:
         json = {
             "model": MODEL,
             "messages": messages,
-            "tools": tools.tools
+            "tools": tools.tools,
+            "max_tokens": 50000,
+            "provider": {
+            "max_price": {
+                    "prompt": 0.01,
+                    "completion": 0.01
+                }
+            }
         }
     )
 

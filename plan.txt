@@ -73,3 +73,6 @@ COMPLETE
 Fixed reflection loop not appending messages correctly
 
 Added working memory section deleting feature
+
+Model requested a save-state rotation - keeping a previous readable version of save_state to refer back to
+COMPLETE

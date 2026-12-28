@@ -41,7 +41,16 @@ tools = [
         "type": "function",
         "function": {
             "name": "read_save_state",
-            "description": "Returns your previously written save_state in plaintext"
+            "description": "Returns your previously written save_state in plaintext",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "previous": {
+                        "type": "string",
+                        "description": "Write True to read the previous save state, ignore parameter if reading current save_state"
+                    }
+                }
+            }
         }
     },
     {
@@ -133,12 +142,23 @@ def write_diary(diary_content: str) -> None:
 def get_datetime() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-def read_save_state() -> str:
-    with open("data/save_state.md", "r", encoding="utf-8") as f:
-        content = f.read()
+def read_save_state(previous: str = "") -> str:
+    # Gives model the ability to check the last save_state
+    if previous == "True":
+        with open("data/save_state_old.md", "r", encoding="utf-8") as f:
+            content = f.read()
+    else:
+        with open("data/save_state.md", "r", encoding="utf-8") as f:
+            content = f.read()
     return content
 
 def write_save_state(save_state_content: str) -> None:
+    # Saves last save_state to save_state_old
+    with open("data/save_state.md", "r", encoding="utf-8") as f:
+        content = f.read()
+    with open("data/save_state_old.md", "w", encoding="utf-8") as f:
+        f.write(content)
+
     with open("data/save_state.md", "w", encoding="utf-8") as f:
         f.write(save_state_content)
 
