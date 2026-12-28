@@ -65,7 +65,7 @@ tools = [
         "type": "function",
         "function": {
             "name": "update_working_memory",
-            "description": "Update a specified section of your working memory and return the text that was just overwritten",
+            "description": "Update a specified section of your working memory and return the text that was just overwritten. May optionally specify datetime to mark section as stale",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -76,6 +76,10 @@ tools = [
                     "content": {
                         "type": "string",
                         "description": "Text to write to the specific section"
+                    },
+                    "stale_date": {
+                        "type": "string",
+                        "description": "Optional datetime argument of when to mark the section as stale (in the format YYYY-MM-DD HH:MM:SS)"
                     }
                 },
                 "required": ["section", "content"]
@@ -138,11 +142,14 @@ def write_save_state(save_state_content: str) -> None:
     with open("data/save_state.md", "w", encoding="utf-8") as f:
         f.write(save_state_content)
 
-def update_working_memory(section: str, content: str) -> str:
+def update_working_memory(section: str, content: str, stale_date: str = "") -> str:
     with open("data/working_memory.json", "r", encoding="utf-8") as f:
         data = json.load(f)
-        overwritten_content = data[section]
-        data[section] = content
+        if section in data:
+            overwritten_content = data[section]["content"]
+        else:
+            overwritten_content = ""
+        data[section] = {"content": content, "stale_date": stale_date}
     with open("data/working_memory.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
     return overwritten_content

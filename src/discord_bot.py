@@ -185,8 +185,12 @@ async def on_message(message: discord.Message) -> None:
     formatted_input += "\nWorking memory: "
     with open("data/working_memory.json", "r", encoding="utf-8") as f:
         data = json.load(f)
-    for section, content in data.items():
-        formatted_input += f"\n{section}: {content}"
+    for section, raw_content in data.items():
+        # Flags stale sections in working memory
+        if raw_content["stale_date"] and datetime.fromisoformat(raw_content["stale_date"]) < datetime.now():
+            formatted_input += f"\n[STALE] {section}: {raw_content["content"]}"
+        else:
+            formatted_input += f"\n{section}: {raw_content["content"]}"
 
     await chat_and_send(formatted_input, memory.working_messages, message.channel)
 
