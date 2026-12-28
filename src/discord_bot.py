@@ -152,13 +152,13 @@ async def run_reflection(interaction: discord.Interaction) -> None:
     await interaction.followup.send("Reflection complete")
 
 
-async def chat_and_send(raw_input: str, messages: list, channel: discord.abc.Messageable) -> None:
+async def chat_and_send(raw_input: str, messages: list, channel: discord.abc.Messageable, *, reflection: bool = False) -> None:
     """Helper function that takes a raw input and sends the agent output to the channel"""
     logger.info(f"Raw input of {len(raw_input)} characters")
     logger.debug(f"User: {raw_input!r}")
 
     # Iterates over the get_response async generator
-    async for response_message, response_reasoning in ai.get_response(messages, raw_input, show_reasoning):
+    async for response_message, response_reasoning in ai.get_response(messages, raw_input, show_reasoning, reflection=reflection):
         # Only yields when a message needs to be send, tool calls stay local
         if response_reasoning:
             logger.debug(f"Reasoning: {response_reasoning!r}")
@@ -202,9 +202,9 @@ async def reflect(channel_id: discord.abc.Messageable) -> None:
     # This time can also be used to develop your own ideas, interests or values. 
 
     formatted_input = f"[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] (System) Running recurring reflection"
-    memory.dump_memory(reflection_messages, "data/reflection_messages.json")
+    memory.dump_memory(reflection_messages, "data/reflection/")
 
-    await chat_and_send(formatted_input, reflection_messages, channel_id)
+    await chat_and_send(formatted_input, reflection_messages, channel_id, reflection=True)
 
 # Auto loop tasks
 @tasks.loop(minutes=180)

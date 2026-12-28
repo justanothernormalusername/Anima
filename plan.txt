@@ -69,3 +69,7 @@ COMPLETE
 
 Model requested to be able to put a date on a working-memory entry as structured data — e.g. "re-check by 12-31" — and have the injected block mark it when it's past
 COMPLETE
+
+Fixed reflection loop not appending messages correctly
+
+Added working memory section deleting feature

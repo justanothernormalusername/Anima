@@ -30,7 +30,9 @@ def load_memory(filepath: str = "data/messages.json") -> list:
 working_messages = load_memory()
 
 
-def dump_memory(messages: list = working_messages, filepath: str = "data/", include_diary: bool = False) -> None:
+def dump_memory(messages: list = working_messages, filepath: str = "data/", include_diary: bool = False, *, reflection: bool = False) -> None:
+    if reflection:
+        filepath = "data/reflection/"
     with open(filepath + "messages.json", "w") as f:
         json.dump(messages, f, indent=4)
     if include_diary:

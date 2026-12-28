@@ -36,7 +36,7 @@ def make_request(messages: list) -> requests.models.Response:
     )
 
 
-async def get_response(messages: list, user_input: str, yield_reasoning: bool = False) -> AsyncGenerator[tuple[str, str]]:
+async def get_response(messages: list, user_input: str, yield_reasoning: bool = False, *, reflection: bool = False) -> AsyncGenerator[tuple[str, str]]:
     # print(messages)
     messages.append({"role": "user", "content": user_input})
     tool_call_count = 0
@@ -53,7 +53,7 @@ async def get_response(messages: list, user_input: str, yield_reasoning: bool = 
             raise
 
         messages.append(message)
-        memory.dump_memory()
+        memory.dump_memory(messages, reflection=reflection)
         response_reasoning: str = message.get("reasoning") or "No Reasoning Provided"
 
         # Yields model output if it produced content
@@ -82,7 +82,7 @@ async def get_response(messages: list, user_input: str, yield_reasoning: bool = 
                     "tool_call_id": call_id,
                     "content": tool_output
                 })
-                memory.dump_memory()
+                memory.dump_memory(messages, reflection=reflection)
                 logger.info(f"Called tool [{tool_call['function']['name']}]")
         else:
             return

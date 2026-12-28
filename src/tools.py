@@ -75,14 +75,14 @@ tools = [
                     },
                     "content": {
                         "type": "string",
-                        "description": "Text to write to the specific section"
+                        "description": "Text to write to the specific section. If not provided, section is deleted"
                     },
                     "stale_date": {
                         "type": "string",
                         "description": "Optional datetime argument of when to mark the section as stale (in the format YYYY-MM-DD HH:MM:SS)"
                     }
                 },
-                "required": ["section", "content"]
+                "required": ["section"]
             }
         }
     }
@@ -142,14 +142,19 @@ def write_save_state(save_state_content: str) -> None:
     with open("data/save_state.md", "w", encoding="utf-8") as f:
         f.write(save_state_content)
 
-def update_working_memory(section: str, content: str, stale_date: str = "") -> str:
+def update_working_memory(section: str, content: str = "", stale_date: str = "") -> str:
     with open("data/working_memory.json", "r", encoding="utf-8") as f:
         data = json.load(f)
         if section in data:
             overwritten_content = data[section]["content"]
         else:
             overwritten_content = ""
-        data[section] = {"content": content, "stale_date": stale_date}
+
+        # Deleting section if content not provided
+        if not content:
+            data.pop(section)
+        else:
+            data[section] = {"content": content, "stale_date": stale_date}
     with open("data/working_memory.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
     return overwritten_content
